@@ -51,6 +51,8 @@ No external adoption or contribution metrics are claimed. MIT licensed.
 
 The static website lives in `docs/`. Preview locally using `python -m http.server 8000 --directory docs`, then visit `http://localhost:8000`. Run browser-core tests using `node --test tests/web.test.mjs`. For GitHub Pages, select Settings → Pages → Deploy from a branch → main → /docs. The expected public address is https://rayyanhafiz.github.io/lisankit/ once Pages is enabled. Text is processed locally in the browser; the web implementation is experimental and may differ from Python on uncommon Unicode characters.
 
+For example, U+06E5 (ARABIC SMALL WAW) is a modifier letter. In `بۥت`, the browser keeps it and returns one token, `["بۥت"]`. Python treats it as a separator and returns `["ب", "ت"]` because its Unicode name does not start with `ARABIC LETTER `. The [shared test fixture](tests/fixtures/small-waw.json) records both results.
+
 ## Command line
 
 After local installation: `lisankit strip --text "كِتَابٌ"`, `lisankit frequency --file sample.txt`, or `python -m lisankit tokens --text "كتاب قلم"`. Omit source flags to read stdin. Tokens and frequencies produce JSON. Files must be UTF-8. PyPI publication is pending; see [release checklist](RELEASING.md).

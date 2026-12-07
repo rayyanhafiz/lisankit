@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import unittest
 from lisankit import normalize, strip_diacritics, tokenize, vocabulary
 
@@ -6,6 +8,11 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(strip_diacritics('كِتَابٌ'), 'كتاب')
     def test_normalize(self):
         self.assertEqual(normalize('إِنْسَان'), 'انسان')
+    def test_small_waw(self):
+        fixture = Path(__file__).with_name('fixtures') / 'small-waw.json'
+        case = json.loads(fixture.read_text(encoding='utf-8'))
+        self.assertEqual(tokenize(case['input']), case['python'])
+
     def test_tokens(self):
         self.assertEqual(tokenize('مرحبا، عالم! 123'), ['مرحبا', 'عالم'])
     def test_vocabulary(self):
